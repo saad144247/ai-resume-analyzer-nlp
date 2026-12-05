@@ -105,6 +105,10 @@ class ResumeNLPPipeline:
 
     @staticmethod
     def _ensure_nltk_resources() -> None:
+        nltk_dir = "/tmp/nltk_data"
+        if nltk_dir not in nltk.data.path:
+            nltk.data.path.insert(0, nltk_dir)
+
         resources = [
             ("tokenizers/punkt", "punkt"),
             ("tokenizers/punkt_tab", "punkt_tab"),
@@ -116,7 +120,7 @@ class ResumeNLPPipeline:
             try:
                 nltk.data.find(path)
             except LookupError:
-                nltk.download(package, quiet=True)
+                nltk.download(package, download_dir=nltk_dir, quiet=True)
 
     @staticmethod
     def _match_section_heading(line: str) -> str | None:
